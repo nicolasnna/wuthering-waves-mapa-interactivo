@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
 """Sirve el mapa solo en este equipo y guarda el progreso en progreso.db (SQLite).
 
-Uso: python3 servidor.py [--sin-navegador]
+Uso: python3 servidor.py [--app | --sin-navegador]
+
+--app abre el mapa en una ventana propia y apaga el servidor al cerrarla.
+Necesita Brave, Chromium, Chrome o Edge.
 """
 import errno
 import json
 import os
+import shutil
 import sqlite3
+import subprocess
 import sys
+import threading
 import webbrowser
 from contextlib import closing
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -19,6 +25,8 @@ PUERTO = int(os.environ.get("MAPA_WUWA_PUERTO", "8912"))
 ANFITRION = f"127.0.0.1:{PUERTO}"
 URL = f"http://{ANFITRION}/"
 MAX_CUERPO = 5_000_000
+NAVEGADORES_APP = ("brave", "brave-browser", "chromium", "chromium-browser", "google-chrome-stable", "google-chrome", "microsoft-edge")
+PERFIL_APP = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share") / "mapa-wuwa" / "navegador"
 
 
 def conectar():
@@ -91,9 +99,28 @@ class Mapa(SimpleHTTPRequestHandler):
         pass
 
 
+def terminar(mensaje):
+    """Sale con un error; en modo app no hay terminal, así que también lo notifica."""
+    if "--app" in sys.argv and shutil.which("notify-send"):
+        subprocess.run(["notify-send", "Mapa WuWa", mensaje], check=False)
+    sys.exit(mensaje)
+
+
+def abrir_ventana():
+    """Abre la ventana y espera a que se cierre. El perfil propio evita mezclarla con tu navegador."""
+    navegador = next(filter(None, map(shutil.which, NAVEGADORES_APP)), None)
+    if not navegador:
+        terminar("El modo app necesita Brave, Chromium, Chrome o Edge.")
+    PERFIL_APP.mkdir(parents=True, exist_ok=True)
+    subprocess.run([navegador, f"--app={URL}", f"--user-data-dir={PERFIL_APP}", "--no-first-run",
+                    "--no-default-browser-check", "--disable-background-mode"],
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+
+
 def main():
     if not (BASE / "datos" / "regiones.js").exists():
-        sys.exit("Faltan los datos del mapa. Ejecuta una vez: python3 actualizar.py")
+        terminar("Faltan los datos del mapa. Ejecuta una vez: python3 actualizar.py")
+    app = "--app" in sys.argv
     navegador = "--sin-navegador" not in sys.argv
     try:
         servidor = ThreadingHTTPServer(("127.0.0.1", PUERTO), Mapa)
@@ -101,11 +128,18 @@ def main():
         if e.errno != errno.EADDRINUSE:
             raise
         print(f"El puerto {PUERTO} ya está en uso; probablemente el mapa ya está abierto en {URL}")
-        if navegador:
+        if app:
+            abrir_ventana()
+        elif navegador:
             webbrowser.open(URL)
         return
     preparar_bd()
     print(f"Mapa en {URL}\nProgreso en {BD}\nCtrl+C para cerrar.", flush=True)
+    if app:
+        threading.Thread(target=servidor.serve_forever, daemon=True).start()
+        abrir_ventana()
+        servidor.shutdown()
+        return
     if navegador:
         webbrowser.open(URL)
     try:

@@ -172,7 +172,7 @@ function pintarPuntos() {
     for (const p of puntosDe(id)) {
       if (ajustes.ocultar && hechos.has(p[0])) continue;
       const m = L.marker(aLatLng(p[1], p[2]), { icon: icono(tipo, p), title: tipo.nombre });
-      m.bindPopup(() => ventana(tipo, p, m), { maxWidth: 320 });
+      m.bindPopup(() => ventana(tipo, p, m), { minWidth: p[5] ? 280 : 180, maxWidth: 320 });
       nuevas.push(m);
     }
   }

@@ -2,9 +2,24 @@
 
 Versión local y en español del [mapa interactivo oficial de Wuthering Waves](https://www.kurobbs.com/mc/map/) de Kuro BBS, que solo está disponible en chino.
 
-> **Proyecto de fans, no oficial y para uso personal.** El mapa, las imágenes, los puntos y los textos provienen de la página original y pertenecen a Kuro Games. Este repositorio **no los incluye**: solo contiene el código que los descarga en tu equipo y los muestra traducidos. No está afiliado a Kuro Games ni respaldado por ellos.
+> **Proyecto de fans, no oficial y para uso personal.** El mapa, las imágenes, los puntos y los textos provienen de la página original y pertenecen a Kuro Games. Este repositorio **no incluye los datos del mapa**: solo contiene el código que los descarga en tu equipo y los muestra traducidos, además de unas capturas de ejemplo. No está afiliado a Kuro Games ni respaldado por ellos.
 
 *Unofficial Spanish version of the Wuthering Waves (WuWa) interactive map from Kuro BBS. For personal use. Map data is not included; it is downloaded from the original site.*
+
+![Mapa con cofres y coleccionables, con los nombres en español](capturas/mapa.webp)
+
+<details>
+<summary>Más capturas</summary>
+
+**Detalle de un punto, con su descripción traducida**
+
+![Ventana de un punto con el texto en español](capturas/punto.webp)
+
+**Materiales por personaje**
+
+![Materiales de un personaje señalados en el mapa](capturas/materiales.webp)
+
+</details>
 
 ## Qué ofrece
 
@@ -27,12 +42,29 @@ Versión local y en español del [mapa interactivo oficial de Wuthering Waves](h
 git clone https://github.com/nicolasnna/wuthering-waves-mapa-interactivo.git
 cd wuthering-waves-mapa-interactivo
 python3 actualizar.py   # descarga y traduce los datos; tarda unos minutos
-python3 servidor.py     # abre el mapa en el navegador
 ```
 
 En Windows, usa `python` en lugar de `python3`.
 
+## Uso
+
+Hay dos formas de abrirlo. Muestran el mismo mapa y comparten el progreso; elige la que prefieras.
+
+### En el navegador
+
+```bash
+python3 servidor.py
+```
+
 El mapa se abre en `http://127.0.0.1:8912/` y solo es accesible desde tu equipo. Deja la terminal abierta mientras lo usas y ciérralo con `Ctrl+C`.
+
+### Como aplicación (opcional)
+
+```bash
+python3 servidor.py --app
+```
+
+Abre el mapa en una ventana propia y apaga el servidor al cerrarla. Necesita Brave, Chromium, Chrome o Edge. En Linux puedes crear un acceso directo `.desktop` con ese comando, `Terminal=false` e `icono.svg` como icono.
 
 ## Actualizar tras un parche del juego
 
@@ -63,7 +95,7 @@ Para corregir o añadir una traducción, edita `traducciones.json` y ejecuta `py
 
 ## Créditos
 
-- Mapa y datos originales: [Kuro BBS](https://www.kurobbs.com/mc/map/) y Kuro Games. Wuthering Waves es propiedad de Kuro Games.
+- Mapa, datos e imágenes que aparecen en las capturas: [Kuro BBS](https://www.kurobbs.com/mc/map/) y Kuro Games. Wuthering Waves es propiedad de Kuro Games.
 - Textos del juego: [Arikatsu/WutheringWaves_Data](https://github.com/Arikatsu/WutheringWaves_Data).
 - Bibliotecas incluidas en `vendor/`: [Leaflet](https://leafletjs.com/) (BSD-2-Clause) y [Leaflet.markercluster](https://github.com/Leaflet/Leaflet.markercluster) (MIT).
 
