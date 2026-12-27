@@ -1,0 +1,7 @@
+# Material de Kuro Games: cada persona lo descarga con actualizar.py
+datos/
+sin-traducir.json
+# Progreso personal
+progreso.db*
+progreso-wuwa.json
+__pycache__/

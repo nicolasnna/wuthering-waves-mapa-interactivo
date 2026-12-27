@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa de Wuthering Waves</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="vendor/MarkerCluster.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<aside id="panel">
+  <header>
+    <label>Región<select id="region"></select></label>
+    <input id="buscar" type="search" placeholder="Buscar cofre, enemigo, material…" aria-label="Buscar">
+    <div class="fila">
+      <button id="limpiar">Quitar selección</button>
+      <label class="casilla"><input type="checkbox" id="ocultar"> Ocultar hechos</label>
+      <label class="casilla"><input type="checkbox" id="agrupar"> Agrupar</label>
+      <label class="casilla"><input type="checkbox" id="rotulos"> Zonas</label>
+    </div>
+    <label id="caja-piso">Nivel subterráneo<select id="piso"></select></label>
+  </header>
+  <div id="lista"></div>
+  <p id="aviso" hidden>El progreso se guarda solo en este navegador. Para usar la base de datos, abre el mapa con <code>servidor.py</code>.</p>
+  <footer>
+    <button id="exportar">Exportar progreso</button>
+    <button id="importar">Importar progreso</button>
+    <input type="file" id="archivo" accept=".json" hidden>
+  </footer>
+</aside>
+<button id="plegar" aria-label="Mostrar u ocultar panel">☰</button>
+<main id="mapa"></main>
+<script src="vendor/leaflet.js"></script>
+<script src="vendor/leaflet.markercluster.js"></script>
+<script src="datos/regiones.js"></script>
+<script>
+if (!window.MAPA) document.getElementById("lista").textContent = "Faltan los datos del mapa. Ejecuta una vez: python3 actualizar.py";
+</script>
+<script src="mapa.js"></script>
+</body>
+</html>
