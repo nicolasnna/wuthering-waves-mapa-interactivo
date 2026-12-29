@@ -99,4 +99,3 @@ Para corregir o añadir una traducción, edita `traducciones.json` y ejecuta `py
 - Textos del juego: [Arikatsu/WutheringWaves_Data](https://github.com/Arikatsu/WutheringWaves_Data).
 - Bibliotecas incluidas en `vendor/`: [Leaflet](https://leafletjs.com/) (BSD-2-Clause) y [Leaflet.markercluster](https://github.com/Leaflet/Leaflet.markercluster) (MIT).
 
-Si representas a Kuro Games y quieres que se modifique o retire algo, abre un *issue*.
